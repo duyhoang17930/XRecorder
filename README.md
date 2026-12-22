@@ -1,17 +1,59 @@
-# 3HRecorder 0.1.0
+<p align="center">
+  <img src=".github/assets/banner.svg" alt="3HRecorder: Android screen recorder and non-destructive media editor" width="100%">
+</p>
 
-Android screen recorder and non-destructive media editor built with Flutter and native Android MediaProjection/Media3. Supports Android API 24+, with internal audio on API 29+ and device-dependent codecs/camera behavior.
+<p align="center">
+  <img src="https://img.shields.io/badge/Flutter-02569B?style=flat-square&logo=flutter&logoColor=white" alt="Flutter">
+  <img src="https://img.shields.io/badge/Android-API_24%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android API 24+">
+  <img src="https://img.shields.io/badge/Version-0.1.0-FF7A45?style=flat-square" alt="Version 0.1.0">
+  <img src="https://img.shields.io/badge/Languages-12-6B7280?style=flat-square" alt="Languages 12">
+</p>
+
+<p align="center">
+  <a href="#-features">Features</a> ·
+  <a href="#-getting-started">Getting started</a> ·
+  <a href="docs/README.md">Docs</a>
+</p>
+
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=flutter,dart,kotlin,androidstudio" alt="Built with flutter, dart, kotlin, androidstudio">
+</p>
+
+**3HRecorder** records the screen, takes and annotates screenshots, and edits the result without touching
+the original files. It is built with Flutter on top of native Android MediaProjection and Media3.
+
+<p align="center">
+  <img src=".github/assets/library.png" width="19%" alt="Video library in the dark theme">
+  <img src=".github/assets/create.png" width="19%" alt="Create menu with recording, screenshot and facecam">
+  <img src=".github/assets/edit.png" width="19%" alt="Editing studio with video and photo projects">
+  <img src=".github/assets/editor.png" width="19%" alt="Video editor timeline in the light theme">
+  <img src=".github/assets/library-light.png" width="19%" alt="Video library in the light theme">
+</p>
+
+## ✨ Features
+
+| | |
+| --- | --- |
+| 🎥 **Record** | Screen with audio and facecam, pause and resume, timers, recovery after an interruption |
+| 📸 **Capture** | Screenshots with crop and annotation |
+| ✂️ **Edit** | Trim, split, merge, crop, rotate and effects, saved as drafts |
+| 💬 **Subtitles** | Offline speech to text with whisper.cpp, timed editing, SRT export or burn-in |
+| 📤 **Export** | MP4 and GIF through an export queue |
+| 🗂️ **Library** | Preview, share, rename, trash and restore, with folder access through SAF |
+| 🎨 **Interface** | Dark, Light or System theme, in 12 languages |
+
+> [!NOTE]
+> Internal audio needs Android 10 (API 29) or later. Codecs and camera behavior depend on the device.
+> Keep the app open while exporting.
+
+## 🚀 Getting started
 
 ```sh
 flutter pub get
 flutter run -d <android-device-id>
 ```
 
-Implemented: real media catalog and SAF folder access; recording with audio, pause/resume, timers and interruption recovery; screenshot/crop/annotation and facecam; preview/share/rename/trash/restore; persisted editor drafts, trim/split/merge/crop/rotate/effects; MP4/GIF export queue; settings, searchable help and consent-based support handoff. Settings and drafts persist locally. Export should run with the app open.
-
-The UI uses Dark Bento Studio, with persisted Dark/Light/System appearance across the app and video editor. The video preview keeps a black media surface. The UI supports 12 languages with a persisted language selection or Follow System; see the [language catalog](lib/l10n/app_languages.dart). The five-position navigation keeps Create (+) as an action menu; reselecting a tab scrolls its content to the top. See the [design system](docs/ui/DESIGN_SYSTEM.md) and [UI/UX summary with screenshots](docs/ui/README.md).
-
-Offline AI subtitles use whisper.cpp on Android, with optional multilingual model download/import, timed subtitle editing, SRT and MP4 burn-in. Audio stays on device. See the [P2/P3 quality report](docs/implementation/P2_P3_FINAL_QUALITY_REPORT_VI.md) for measured scope and open gates. Livestream remains deferred under [issue #1](https://github.com/duyhoang17930/XRecorder/issues/1). Ads, premium entitlements, floating recording controls and shake-to-stop are not exposed. Physical-device and production release gates remain open; see [release validation](docs/xrecorder/phase_13_validation.md).
+## ✅ Tests and release build
 
 ```sh
 flutter analyze
@@ -22,7 +64,7 @@ flutter build apk --release
 
 Integration recording tests require accepting Android permission and screen-sharing prompts. Test media is saved to the device. Release builds are unsigned unless all four environment variables are configured: `XRECORDER_STORE_FILE`, `XRECORDER_STORE_PASSWORD`, `XRECORDER_KEY_ALIAS`, `XRECORDER_KEY_PASSWORD`. Never commit signing material. A release artifact is not permission to publish; identity, signing, privacy/store declarations and device validation must be completed first.
 
-Project references:
+### 📚 Project references
 
 - [Current documentation, ownership contracts and historical reports](docs/README.md)
 - [TASK07 P2/P3 globalization, native regression and remaining gates](docs/implementation/TASK_07_FINAL_REPORT_VI.md)
@@ -32,6 +74,8 @@ Project references:
 - [UI/UX, design system and representative screenshots](docs/ui/README.md)
 - [Performance measurements and limitations](docs/performance/README.md)
 - [Physical-device usability scenarios](docs/ui/USABILITY_TEST_VI.md)
+
+### 🔧 Developer notes
 
 The current UI keeps offline Manrope, uses Lucide through `AppIcons`, and shows capture states with both an icon and a label. See [representative screenshots](docs/ui/README.md#ảnh-đại-diện).
 
@@ -53,3 +97,9 @@ Task 02.1 has a guarded runner which verifies the dedicated AVD name before touc
 ```
 
 It requires `ThreeHRecorder_Task021` on `emulator-5560`, uses debug assertions and `--keep-app-running`, and saves generated evidence under `build/verification/`. The `docs/ui/` and `docs/performance/` folders keep curated summaries only. Media updates use Android content events plus a change check on resume; there is no periodic library polling. Build `lib/main.dart` afterward and reinstall that APK with `adb -s <verified-test-device> install -r`, without uninstalling.
+
+## 🚧 Status
+
+Livestreaming is deferred under [issue #1](https://github.com/duyhoang17930/XRecorder/issues/1). Ads, premium
+entitlements, floating recording controls and shake-to-stop are not available. Physical-device and production
+release checks are still open; see [release validation](docs/xrecorder/phase_13_validation.md).
