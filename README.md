@@ -10,8 +10,9 @@
 </p>
 
 <p align="center">
-  <a href="#-features">Features</a> ·
-  <a href="#-getting-started">Getting started</a> ·
+  <a href="#features">Features</a> ·
+  <a href="#getting-started">Getting started</a> ·
+  <a href="#status">Status</a> ·
   <a href="docs/README.md">Docs</a>
 </p>
 
@@ -22,13 +23,7 @@
 **3HRecorder** records the screen, takes and annotates screenshots, and edits the result without touching
 the original files. It is built with Flutter on top of native Android MediaProjection and Media3.
 
-<p align="center">
-  <img src=".github/assets/library.png" width="19%" alt="Video library in the dark theme">
-  <img src=".github/assets/create.png" width="19%" alt="Create menu with recording, screenshot and facecam">
-  <img src=".github/assets/edit.png" width="19%" alt="Editing studio with video and photo projects">
-  <img src=".github/assets/editor.png" width="19%" alt="Video editor timeline in the light theme">
-  <img src=".github/assets/library-light.png" width="19%" alt="Video library in the light theme">
-</p>
+<a id="features"></a>
 
 ## ✨ Features
 
@@ -45,6 +40,8 @@ the original files. It is built with Flutter on top of native Android MediaProje
 > [!NOTE]
 > Internal audio needs Android 10 (API 29) or later. Codecs and camera behavior depend on the device.
 > Keep the app open while exporting.
+
+<a id="getting-started"></a>
 
 ## 🚀 Getting started
 
@@ -77,6 +74,9 @@ Integration recording tests require accepting Android permission and screen-shar
 
 ### 🔧 Developer notes
 
+<details>
+<summary>UI behavior, safe visual checks and emulator setup</summary>
+
 The current UI keeps offline Manrope, uses Lucide through `AppIcons`, and shows capture states with both an icon and a label. See [representative screenshots](docs/ui/README.md#ảnh-đại-diện).
 
 Screenshot asks for fresh system consent, minimizes the app after approval, then captures one PNG after three seconds. Return to the app for a compact `Screenshot saved` notification with View/close; it hides after five foreground seconds. Screenshot has no recording timer, Pause or Stop controls. Light surfaces and the idle primary action use the existing brand colors; recording-active states remain red.
@@ -97,6 +97,10 @@ Task 02.1 has a guarded runner which verifies the dedicated AVD name before touc
 ```
 
 It requires `ThreeHRecorder_Task021` on `emulator-5560`, uses debug assertions and `--keep-app-running`, and saves generated evidence under `build/verification/`. The `docs/ui/` and `docs/performance/` folders keep curated summaries only. Media updates use Android content events plus a change check on resume; there is no periodic library polling. Build `lib/main.dart` afterward and reinstall that APK with `adb -s <verified-test-device> install -r`, without uninstalling.
+
+</details>
+
+<a id="status"></a>
 
 ## 🚧 Status
 
