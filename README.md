@@ -69,6 +69,12 @@ Explore the library, recording controls and editors. Additional settings and pho
 
 </details>
 
+### From capture to finished video
+
+| 01 · Capture | 02 · Create | 03 · Share |
+| --- | --- | --- |
+| Record the screen or take a screenshot | Edit a draft, add annotations or subtitles | Queue an MP4 or GIF export and share from the library |
+
 <a id="features"></a>
 
 ## ✨ Features
