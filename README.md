@@ -47,6 +47,28 @@ Explore the library, recording controls and editors. Additional settings and pho
   </tr>
 </table>
 
+<details>
+<summary>More recording controls, photo tools and light mode</summary>
+
+<table>
+  <tr>
+    <td align="center" width="20%"><a href=".github/assets/advanced.png"><img src=".github/assets/advanced.png" alt="Advanced controls" width="170"></a></td>
+    <td align="center" width="20%"><a href=".github/assets/audio.png"><img src=".github/assets/audio.png" alt="Audio and video" width="170"></a></td>
+    <td align="center" width="20%"><a href=".github/assets/photo.png"><img src=".github/assets/photo.png" alt="Photo editor" width="170"></a></td>
+    <td align="center" width="20%"><a href=".github/assets/toolbox.png"><img src=".github/assets/toolbox.png" alt="Drawing tools" width="170"></a></td>
+    <td align="center" width="20%"><a href=".github/assets/library-light.png"><img src=".github/assets/library-light.png" alt="Light theme" width="170"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Advanced controls</b></sub></td>
+    <td align="center"><sub><b>Audio and video</b></sub></td>
+    <td align="center"><sub><b>Photo editor</b></sub></td>
+    <td align="center"><sub><b>Drawing tools</b></sub></td>
+    <td align="center"><sub><b>Light theme</b></sub></td>
+  </tr>
+</table>
+
+</details>
+
 <a id="features"></a>
 
 ## ✨ Features
