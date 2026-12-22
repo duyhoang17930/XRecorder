@@ -10,6 +10,7 @@
 </p>
 
 <p align="center">
+  <a href="#preview">Preview</a> ·
   <a href="#features">Features</a> ·
   <a href="#getting-started">Getting started</a> ·
   <a href="#status">Status</a> ·
@@ -22,6 +23,29 @@
 
 **3HRecorder** records the screen, takes and annotates screenshots, and edits the result without touching
 the original files. It is built with Flutter on top of native Android MediaProjection and Media3.
+
+<a id="preview"></a>
+
+## 📱 From recording to editing
+
+Explore the library, recording controls and editors. Additional settings and photo views use Flutter test data and sample artwork.
+
+<table>
+  <tr>
+    <td align="center" width="20%"><a href=".github/assets/library.png"><img src=".github/assets/library.png" alt="Video library" width="170"></a></td>
+    <td align="center" width="20%"><a href=".github/assets/create.png"><img src=".github/assets/create.png" alt="Create menu" width="170"></a></td>
+    <td align="center" width="20%"><a href=".github/assets/setup.png"><img src=".github/assets/setup.png" alt="Recording setup" width="170"></a></td>
+    <td align="center" width="20%"><a href=".github/assets/edit.png"><img src=".github/assets/edit.png" alt="Studio" width="170"></a></td>
+    <td align="center" width="20%"><a href=".github/assets/editor.png"><img src=".github/assets/editor.png" alt="Timeline" width="170"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><sub><b>Video library</b></sub></td>
+    <td align="center"><sub><b>Create menu</b></sub></td>
+    <td align="center"><sub><b>Recording setup</b></sub></td>
+    <td align="center"><sub><b>Studio</b></sub></td>
+    <td align="center"><sub><b>Timeline</b></sub></td>
+  </tr>
+</table>
 
 <a id="features"></a>
 
